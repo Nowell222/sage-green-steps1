@@ -18,14 +18,16 @@ export default function Calculator() {
 
   // Emission factors (kg CO2 per km)
   const emissionFactors: Record<string, number> = {
+    walking: 0,
+    bicycle: 0,
+    tricycle: 0.120,
+    motorcycle: 0.103,
+    jeepney: 0.089,
     car_petrol: 0.192,
     car_diesel: 0.171,
     car_electric: 0.053,
-    motorcycle: 0.103,
     bus: 0.089,
     van: 0.213,
-    bicycle: 0,
-    walking: 0,
   };
 
   const frequencyMultipliers: Record<string, number> = {
@@ -77,39 +79,42 @@ export default function Calculator() {
 
           <div className="space-y-4">
             <div className="space-y-2">
-              <Label htmlFor="vehicleType">Travel Mode</Label>
+              <Label htmlFor="vehicleType" className="font-medium">Travel Mode</Label>
               <Select value={vehicleType} onValueChange={setVehicleType}>
-                <SelectTrigger id="vehicleType">
+                <SelectTrigger id="vehicleType" className="h-12 rounded-xl">
                   <SelectValue placeholder="Select vehicle type" />
                 </SelectTrigger>
                 <SelectContent>
+                  <SelectItem value="walking">Walking</SelectItem>
+                  <SelectItem value="bicycle">Bicycle</SelectItem>
+                  <SelectItem value="tricycle">Tricycle</SelectItem>
+                  <SelectItem value="motorcycle">Motorcycle</SelectItem>
+                  <SelectItem value="jeepney">Jeepney</SelectItem>
                   <SelectItem value="car_petrol">Car (Petrol)</SelectItem>
                   <SelectItem value="car_diesel">Car (Diesel)</SelectItem>
                   <SelectItem value="car_electric">Car (Electric)</SelectItem>
-                  <SelectItem value="motorcycle">Motorcycle</SelectItem>
                   <SelectItem value="bus">Bus</SelectItem>
                   <SelectItem value="van">Van</SelectItem>
-                  <SelectItem value="bicycle">Bicycle</SelectItem>
-                  <SelectItem value="walking">Walking</SelectItem>
                 </SelectContent>
               </Select>
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="distance">Distance (km)</Label>
+              <Label htmlFor="distance" className="font-medium">Distance (km)</Label>
               <Input
                 id="distance"
                 type="number"
-                placeholder="Enter distance"
+                placeholder="Enter distance traveled"
                 value={distance}
                 onChange={(e) => setDistance(e.target.value)}
+                className="h-12 rounded-xl"
               />
             </div>
 
             <div className="space-y-2">
-              <Label htmlFor="frequency">Travel Frequency</Label>
+              <Label htmlFor="frequency" className="font-medium">Travel Frequency</Label>
               <Select value={frequency} onValueChange={setFrequency}>
-                <SelectTrigger id="frequency">
+                <SelectTrigger id="frequency" className="h-12 rounded-xl">
                   <SelectValue placeholder="Select frequency" />
                 </SelectTrigger>
                 <SelectContent>
@@ -124,35 +129,35 @@ export default function Calculator() {
 
           <Button
             onClick={calculateEmissions}
-            className="w-full h-12 bg-gradient-eco hover:opacity-90 transition-opacity"
+            className="w-full h-14 bg-gradient-eco hover:opacity-90 transition-opacity text-white font-bold rounded-xl shadow-eco uppercase"
           >
-            Calculate Emissions
+            CALCULATE
           </Button>
         </Card>
 
         {/* Results Card */}
         {result !== null && (
-          <Card className="p-6 rounded-3xl shadow-card bg-primary/5 border-primary/20">
+          <Card className="p-6 rounded-3xl shadow-eco bg-primary/5 border-primary/20">
             <div className="text-center space-y-4">
               <div className="bg-gradient-eco p-4 rounded-2xl inline-block">
                 <Leaf className="h-8 w-8 text-white" />
               </div>
               <div>
-                <h3 className="text-sm text-muted-foreground mb-1">Total Carbon Emissions</h3>
-                <p className="text-4xl font-bold text-primary">{result.toFixed(2)} kg</p>
+                <h3 className="text-sm text-muted-foreground mb-1 font-medium">Total Carbon Emissions</h3>
+                <p className="text-5xl font-bold text-primary">{result.toFixed(2)} kg</p>
                 <p className="text-xs text-muted-foreground mt-1">CO₂ emissions</p>
               </div>
               
               <div className="pt-4 border-t border-border space-y-2">
                 <p className="text-sm text-muted-foreground">
                   This is equivalent to burning{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-foreground">
                     {(result * 0.5).toFixed(2)} kg of wood
                   </span>
                 </p>
                 <p className="text-sm text-muted-foreground">
                   You would need{" "}
-                  <span className="font-semibold text-foreground">
+                  <span className="font-bold text-foreground">
                     {Math.ceil(result * 0.05)} trees
                   </span>{" "}
                   to offset this

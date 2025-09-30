@@ -14,7 +14,7 @@ export default function SageAI() {
   const [messages, setMessages] = useState<Message[]>([
     {
       role: "assistant",
-      content: "Hello! I'm Sage, your eco-friendly AI assistant. 🌿 I'm here to help you understand your carbon footprint, answer questions about emissions, and provide tips for sustainable travel. How can I help you today?",
+      content: "Hey User,\n\nI'm your eco-assistant! How can I assist you today?",
     },
   ]);
   const [input, setInput] = useState("");
@@ -28,31 +28,27 @@ export default function SageAI() {
     scrollToBottom();
   }, [messages]);
 
-  // Simulated AI responses
+  // Simulated AI responses matching prototype
   const getAIResponse = (userMessage: string): string => {
     const lower = userMessage.toLowerCase();
     
-    if (lower.includes("reduce") || lower.includes("lower")) {
-      return "Great question! Here are some ways to reduce your carbon footprint:\n\n1. Use public transportation or carpool when possible\n2. Consider electric or hybrid vehicles\n3. Combine errands into single trips\n4. Try cycling or walking for short distances\n5. Work from home when possible\n\nEven small changes can make a big difference! 🌍";
+    if (lower.includes("tricycle") || lower.includes("carbon emission")) {
+      return "Riding a tricycle contributes approximately 0.120 kilograms of CO2 per kilometer traveled. To understand its impact on your carbon footprint, we multiply this rate by the distance you travel.\n\nFor example, a 5 km tricycle ride would emit around 0.6 kg of CO2.\n\nWhile tricycles are a common and accessible mode of transport in many areas, their emissions can add up over time—especially with frequent trips...";
     }
     
-    if (lower.includes("calculate") || lower.includes("emission")) {
-      return "To calculate emissions, I multiply the distance traveled by the emission factor for your vehicle type, then adjust for frequency. For example, a petrol car emits about 0.192 kg CO₂ per km. Would you like me to help you calculate a specific trip?";
+    if (lower.includes("reduce") || lower.includes("lower") || lower.includes("footprint")) {
+      return "Great question! Here are some ways to reduce your carbon footprint:\n\n• Try walking or biking for short trips\n• Carpool with friends or neighbors when possible\n• Group errands into one trip to reduce travel frequency\n• Avoid peak hours to reduce idle emissions\n• Explore local spots to minimize long-distance travel\n\nEven small changes can make a big difference! 🌍";
+    }
+    
+    if (lower.includes("sustainable") || lower.includes("leisure") || lower.includes("travel")) {
+      return "Sustainable practices I can follow to reduce my carbon footprint while traveling for leisure:\n\n• Choose eco-friendly accommodations\n• Use public transportation when available\n• Support local businesses and reduce waste\n• Consider carbon offset programs\n• Pack light to reduce fuel consumption\n\nWould you like more specific tips for your travel plans?";
     }
     
     if (lower.includes("tree") || lower.includes("offset")) {
       return "A mature tree absorbs about 20kg of CO₂ per year. To offset your monthly emissions, you'd need trees planted. However, the best approach is to reduce emissions at the source. Consider switching to more sustainable transport options! 🌳";
     }
     
-    if (lower.includes("electric") || lower.includes("ev")) {
-      return "Electric vehicles produce significantly less emissions! While a petrol car emits 0.192 kg CO₂/km, an EV only produces about 0.053 kg CO₂/km (considering electricity generation). That's about 72% less! Plus, as renewable energy increases, EVs become even cleaner. ⚡";
-    }
-    
-    if (lower.includes("bus") || lower.includes("public")) {
-      return "Excellent choice! Public transportation is one of the most eco-friendly options. Buses emit only 0.089 kg CO₂/km per passenger on average - that's less than half of a petrol car! Plus, you can relax during your commute. 🚌";
-    }
-    
-    return "That's an interesting question! I'm here to help with carbon emissions, sustainable travel, and eco-friendly tips. Try asking me about:\n\n• How to reduce your carbon footprint\n• Comparing different transportation modes\n• Understanding emission calculations\n• Tips for sustainable living\n\nWhat would you like to know? 🌱";
+    return "That's an interesting question! I'm here to help with carbon emissions, sustainable travel, and eco-friendly tips.\n\nTry asking me about:\n• Travel Frequency topics\n• Carbon Emission calculations\n• Ways to reduce your footprint\n• Sustainable travel practices\n\nWhat would you like to know? 🌱";
   };
 
   const handleSend = () => {
@@ -72,10 +68,14 @@ export default function SageAI() {
     }, 800);
   };
 
+  const topicButtons = [
+    "Travel Frequency",
+    "Carbon Emission topics",
+  ];
+
   const quickQuestions = [
-    "How can I reduce my footprint?",
-    "Compare car vs bus emissions",
-    "What's the best transport option?",
+    "How can I further reduce my carbon footprint even though I travel infrequently?",
+    "Sustainable practices I can follow to reduce my carbon footprint while traveling for leisure.",
   ];
 
   return (
@@ -88,8 +88,8 @@ export default function SageAI() {
               <Sparkles className="h-6 w-6 text-white" />
             </div>
             <div>
-              <h1 className="text-2xl font-bold text-foreground">Sage AI</h1>
-              <p className="text-sm text-muted-foreground">Your eco-friendly assistant</p>
+              <h1 className="text-2xl font-bold text-foreground">Carbon Copy</h1>
+              <p className="text-sm text-muted-foreground">Chat with S.A.G.E.</p>
             </div>
           </div>
         </div>
@@ -107,24 +107,38 @@ export default function SageAI() {
                 </div>
               )}
               <Card
-                className={`max-w-[80%] p-4 rounded-2xl shadow-card ${
+                className={`max-w-[85%] p-4 rounded-2xl shadow-card ${
                   message.role === "user"
                     ? "bg-primary text-primary-foreground"
                     : "bg-card"
                 }`}
               >
-                <p className="text-sm whitespace-pre-wrap">{message.content}</p>
+                <p className="text-sm whitespace-pre-wrap leading-relaxed">{message.content}</p>
               </Card>
             </div>
           ))}
           <div ref={messagesEndRef} />
         </div>
 
-        {/* Quick Questions */}
+        {/* Topic Buttons & Quick Questions */}
         {messages.length === 1 && (
-          <div className="px-4 pb-2 space-y-2">
-            <p className="text-xs text-muted-foreground text-center">Quick questions:</p>
-            <div className="flex flex-wrap gap-2 justify-center">
+          <div className="px-4 pb-2 space-y-3">
+            <div className="flex gap-2">
+              {topicButtons.map((topic, index) => (
+                <Button
+                  key={index}
+                  variant="outline"
+                  size="sm"
+                  onClick={() => {
+                    setInput(topic);
+                  }}
+                  className="rounded-full text-xs font-medium"
+                >
+                  {topic}
+                </Button>
+              ))}
+            </div>
+            <div className="space-y-2">
               {quickQuestions.map((question, index) => (
                 <Button
                   key={index}
@@ -134,7 +148,7 @@ export default function SageAI() {
                     setInput(question);
                     setTimeout(() => handleSend(), 100);
                   }}
-                  className="rounded-full text-xs"
+                  className="w-full text-left justify-start text-xs h-auto py-2 px-3 whitespace-normal"
                 >
                   {question}
                 </Button>

@@ -1,8 +1,9 @@
 import { BottomNav } from "@/components/BottomNav";
 import { Card } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
-import { Leaf, TrendingDown, MapPin, Calendar } from "lucide-react";
+import { Leaf, MapPin, Calendar } from "lucide-react";
 import { useNavigate } from "react-router-dom";
+import { toast } from "sonner";
 
 export default function Dashboard() {
   const navigate = useNavigate();
@@ -40,45 +41,34 @@ export default function Dashboard() {
         <Card className="p-6 rounded-3xl shadow-card">
           <div className="flex items-start justify-between mb-4">
             <div>
-              <h3 className="text-sm text-muted-foreground mb-1">Carbon Footprint Summary</h3>
-              <p className="text-3xl font-bold text-primary">8.16 kg</p>
+              <h3 className="text-sm text-muted-foreground mb-1 font-semibold">Carbon Footprint Summary</h3>
+              <p className="text-4xl font-bold text-primary">6.16 kg</p>
               <p className="text-xs text-muted-foreground mt-1">this month</p>
             </div>
             <div className="bg-primary/10 p-3 rounded-2xl">
               <Leaf className="h-6 w-6 text-primary" />
             </div>
           </div>
-          
-          <div className="flex items-center gap-2 text-sm">
-            <TrendingDown className="h-4 w-4 text-green-500" />
-            <span className="text-green-600 font-medium">12% lower than last month</span>
-          </div>
-
-          <div className="mt-4 pt-4 border-t border-border">
-            <p className="text-xs text-muted-foreground">
-              Equivalent to burning <span className="font-semibold text-foreground">4.1 kg of wood</span>
-            </p>
-          </div>
         </Card>
 
         {/* Monthly Comparison */}
         <Card className="p-6 rounded-3xl shadow-card">
-          <h3 className="text-sm font-medium text-foreground mb-4">Monthly Comparison</h3>
-          <div className="flex items-end justify-between gap-2 h-32">
+          <h3 className="text-base font-semibold text-foreground mb-4">Monthly Comparison</h3>
+          <div className="flex items-end justify-between gap-4 h-40">
             <div className="flex-1 flex flex-col items-center justify-end">
-              <div className="w-full bg-primary/20 rounded-t-lg" style={{ height: "60%" }} />
-              <p className="text-xs text-muted-foreground mt-2">Mar</p>
-              <p className="text-xs font-medium">7.2kg</p>
+              <div className="w-full bg-primary/30 rounded-t-xl transition-all" style={{ height: "50%" }} />
+              <p className="text-xs text-muted-foreground mt-3 font-medium">Mar</p>
+              <p className="text-xs font-bold text-foreground">2.16kg</p>
             </div>
             <div className="flex-1 flex flex-col items-center justify-end">
-              <div className="w-full bg-primary rounded-t-lg" style={{ height: "85%" }} />
-              <p className="text-xs text-muted-foreground mt-2">Apr</p>
-              <p className="text-xs font-medium">8.16kg</p>
+              <div className="w-full bg-primary rounded-t-xl transition-all" style={{ height: "100%" }} />
+              <p className="text-xs text-muted-foreground mt-3 font-medium">Apr</p>
+              <p className="text-xs font-bold text-foreground">6.16kg</p>
             </div>
             <div className="flex-1 flex flex-col items-center justify-end">
-              <div className="w-full bg-muted rounded-t-lg" style={{ height: "0%" }} />
-              <p className="text-xs text-muted-foreground mt-2">May</p>
-              <p className="text-xs font-medium">-</p>
+              <div className="w-full bg-muted rounded-t-xl" style={{ height: "0%" }} />
+              <p className="text-xs text-muted-foreground mt-3 font-medium">May</p>
+              <p className="text-xs font-bold text-muted-foreground">-</p>
             </div>
           </div>
         </Card>
@@ -86,9 +76,14 @@ export default function Dashboard() {
         {/* Recent Travel History */}
         <div className="space-y-3">
           <div className="flex items-center justify-between">
-            <h3 className="text-lg font-semibold text-foreground">Recent Travel History</h3>
-            <Button variant="ghost" size="sm" onClick={() => navigate("/history")}>
-              View all
+            <h3 className="text-base font-semibold text-foreground">Recent Travel History</h3>
+            <Button 
+              variant="link" 
+              size="sm" 
+              className="text-primary p-0 h-auto text-sm"
+              onClick={() => toast.info("View full history coming soon!")}
+            >
+              View full History
             </Button>
           </div>
 
@@ -99,7 +94,7 @@ export default function Dashboard() {
                   <MapPin className="h-5 w-5 text-primary" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h4 className="font-medium text-foreground truncate">{trip.location}</h4>
+                  <h4 className="font-medium text-foreground truncate text-sm">{trip.location}</h4>
                   <div className="flex items-center gap-2 mt-1">
                     <Calendar className="h-3 w-3 text-muted-foreground" />
                     <p className="text-xs text-muted-foreground">{trip.date}</p>
@@ -108,13 +103,23 @@ export default function Dashboard() {
                   </div>
                 </div>
                 <div className="text-right shrink-0">
-                  <p className="text-lg font-bold text-primary">{trip.emissions} kg</p>
+                  <p className="text-lg font-bold text-primary">{trip.emissions.toFixed(2)} kg</p>
                   <p className="text-xs text-muted-foreground">CO₂</p>
                 </div>
               </div>
             </Card>
           ))}
         </div>
+
+        {/* Smartwatch Sync Status */}
+        <Card className="p-5 rounded-3xl shadow-card bg-secondary/5 border-secondary/20">
+          <h3 className="text-base font-semibold text-foreground mb-3">Smartwatch Sync Status</h3>
+          <div className="flex items-center justify-between">
+            <p className="text-sm text-muted-foreground">Latest sync data</p>
+            <p className="text-lg font-bold text-green-600">-1.85kg CO₂</p>
+          </div>
+          <p className="text-xs text-muted-foreground mt-2">Saved through active transport</p>
+        </Card>
 
         {/* Quick Action */}
         <Button
